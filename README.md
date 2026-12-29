@@ -117,8 +117,10 @@ Working now:
 - Rate limiting on login and register
 
 Frontend pages, all wired to the real API: landing, register, login,
-dashboard (KPI cards, monthly revenue, top products, revenue by category,
-date/category filters, calculation context, honest empty state), data
+dashboard (KPI cards, monthly revenue trend, top products and revenue by
+category as ranked lists showing each revenue number with its percentage
+share of total counted revenue, date/category filters, calculation
+context, honest empty state), data
 sources (drag-and-drop CSV/Excel upload with progress, profile, 20-row
 preview, admin delete with confirmation), AI analyst (source selector,
 example questions, answer cards with charts and calculation context,
@@ -353,7 +355,7 @@ frontend address for CORS.
    `pip install -r requirements.txt`, and the start command to
    `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 2. Set the health check path to `/health`.
-3. Add the environment variables from the table below. At minimum:
+3. Add the Render variables from the separate list below. At minimum:
    `APP_ENV=production`, a long random `JWT_SECRET`, `MONGODB_URI`
    with your Atlas connection string, `MONGODB_DB_NAME`, and
    `CORS_ORIGINS` (start with your future Vercel domain if you know
@@ -365,7 +367,7 @@ frontend address for CORS.
 **Step 3: Vercel (frontend)**
 
 1. Import the repository and set the root directory to `frontend`.
-2. Before the first build, add the environment variable
+2. Before the first build, add the Vercel variable from the separate list below:
    `NEXT_PUBLIC_API_URL=https://<your-backend>.onrender.com`.
    This value is baked into the frontend at build time, so if you
    change it later you must redeploy the frontend for it to apply.
@@ -382,20 +384,41 @@ frontend address for CORS.
 
 ### Environment variables for deployment
 
+Write the variables separately for each host. Render gets the backend
+variables, Vercel gets the frontend variable. Do not copy the Render
+list into Vercel, and do not copy the Vercel variable into Render.
+
 Placeholders only. Real values go in `.env` on your PC or in the
 hosting provider's environment settings, never in code or chat.
 
-| Variable | Where | Example value |
-| --- | --- | --- |
-| APP_ENV | Backend | `production` online, `development` local |
-| JWT_SECRET | Backend | a long random text only you know |
-| MONGODB_URI | Backend | `mongodb+srv://<user>:<password>@<cluster>/` |
-| MONGODB_DB_NAME | Backend | `ai_business_intelligence` |
-| CORS_ORIGINS | Backend | `https://<your-app>.vercel.app` |
-| NEXT_PUBLIC_API_URL | Frontend build | `https://<your-backend>.onrender.com` |
-| LLM_API_KEY | Backend, optional | your provider key, or empty |
-| LLM_MODEL | Backend, optional | `llama-3.3-70b-versatile` for Groq |
-| LLM_BASE_URL | Backend, optional | `https://api.groq.com/openai/v1` for Groq |
+#### Render variables (backend)
+
+Add these in Render, in the backend service environment settings:
+
+| Variable | Example value |
+| --- | --- |
+| APP_ENV | `production` online, `development` local |
+| JWT_SECRET | a long random text only you know |
+| MONGODB_URI | `mongodb+srv://<user>:<password>@<cluster>/` |
+| MONGODB_DB_NAME | `ai_business_intelligence` |
+| CORS_ORIGINS | `https://<your-app>.vercel.app` |
+
+Optional, only for the full AI assistant chat. Leave them out and the
+built-in rules answer the questions they can calculate:
+
+| Variable | Example value |
+| --- | --- |
+| LLM_API_KEY | your provider key, or empty |
+| LLM_MODEL | `llama-3.3-70b-versatile` for Groq |
+| LLM_BASE_URL | `https://api.groq.com/openai/v1` for Groq |
+
+#### Vercel variables (frontend)
+
+Add this one in Vercel, before the first frontend build:
+
+| Variable | Example value |
+| --- | --- |
+| NEXT_PUBLIC_API_URL | `https://<your-backend>.onrender.com` |
 
 The full variable list with defaults is in the Environment variables
 section above.
