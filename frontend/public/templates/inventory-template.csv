@@ -1,0 +1,4 @@
+product_name,category,warehouse,stock,reorder_level,unit_cost,supplier
+Standing Desk,Furniture,Lahore Warehouse,18,10,30000,Ahmed Furniture Co
+Desk Lamp,Lighting,Karachi Warehouse,4,10,2800,Noor Traders
+Office Chair,Furniture,Lahore Warehouse,25,8,12000,Ahmed Furniture Co

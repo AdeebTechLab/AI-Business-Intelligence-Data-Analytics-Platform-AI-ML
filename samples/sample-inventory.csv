@@ -1,0 +1,9 @@
+product_name,category,warehouse,stock,reorder_level,unit_cost,supplier
+Standing Desk,Furniture,Lahore Warehouse,18,10,30000,Ahmed Furniture Co
+Standing Desk,Furniture,Karachi Warehouse,7,10,30000,Ahmed Furniture Co
+Office Chair,Furniture,Lahore Warehouse,4,8,12000,Ahmed Furniture Co
+Office Chair,Furniture,Karachi Warehouse,0,8,12000,Ahmed Furniture Co
+Monitor Arm,Electronics,Lahore Warehouse,25,10,6500,TechSource Ltd
+Wireless Keyboard,Electronics,Karachi Warehouse,1,12,4800,TechSource Ltd
+Desk Lamp,Lighting,Lahore Warehouse,40,15,2800,BrightHome Supplies
+Notebook Pack,Stationery,Karachi Warehouse,120,50,700,PaperWorks

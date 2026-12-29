@@ -1,0 +1,4 @@
+order_id,order_date,customer_name,product_name,category,quantity,revenue,discount,refund,status
+ORD-1001,2025-01-05,Ayesha Khan,Standing Desk,Furniture,2,84000,0,0,completed
+ORD-1002,2025-01-12,Bilal Ahmed,Desk Lamp,Lighting,3,13500,500,0,paid
+ORD-1003,2025-01-19,Fatima Noor,Office Chair,Furniture,1,18500,0,0,delivered

@@ -1,0 +1,122 @@
+/* Warm orange primary with teal secondary. Components read these variables, nothing hard-codes a colour. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fff7ed;
+  --surface: #fffdf9;
+  --surface-muted: #ffedd5;
+  --text: #292524;
+  --muted: #57534e;
+  --border: #ead9c8;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-strong: #c2410c;
+  --accent-soft: #ffedd5;
+  --on-accent: #1c0a00;
+  --on-accent-hover: #ffffff;
+  --secondary: #0d9488;
+  --secondary-strong: #0f766e;
+  --secondary-soft: #ccfbf1;
+  --on-secondary: #04201c;
+  --on-danger: #ffffff;
+  --amber: #b45309;
+  --danger: #b42318;
+  --danger-bg: #fdf0ee;
+  --danger-border: #f2c7c1;
+  --shadow: 0 1px 2px rgb(67 20 7 / 0.06), 0 8px 24px -16px rgb(67 20 7 / 0.25);
+  --chart-grid: #ead9c8;
+  --chart-text: #78716c;
+}
+
+.dark {
+  --bg: #201713;
+  --surface: #2a1f19;
+  --surface-muted: #3a2a20;
+  --text: #faf5f0;
+  --muted: #d6c9bd;
+  --border: #4a3527;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-strong: #fdba74;
+  --accent-soft: #431407;
+  --on-accent: #1c0a00;
+  --on-accent-hover: #ffffff;
+  --secondary: #2dd4bf;
+  --secondary-strong: #5eead4;
+  --secondary-soft: #042f2e;
+  --on-secondary: #04201c;
+  --on-danger: #ffffff;
+  --amber: #fbbf24;
+  --danger: #ff9d94;
+  --danger-bg: #3a1f1c;
+  --danger-border: #6b3730;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --chart-grid: #4a3527;
+  --chart-text: #c9b8a8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="date"] {
+  color-scheme: light;
+}
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Teal Ocean colour theme. Orange becomes the secondary accent. */
+:root[data-color-theme="teal"] {
+  --bg: #f0fdfa;
+  --surface: #fdfffe;
+  --surface-muted: #ccfbf1;
+  --text: #1f2a2a;
+  --muted: #4b5f5c;
+  --border: #c8e6df;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-strong: #0f766e;
+  --accent-soft: #ccfbf1;
+  --on-accent: #04201c;
+  --on-accent-hover: #ffffff;
+  --secondary: #ea580c;
+  --secondary-strong: #c2410c;
+  --secondary-soft: #ffedd5;
+  --on-secondary: #1c0a00;
+  --shadow: 0 1px 2px rgb(4 47 46 / 0.06), 0 8px 24px -16px rgb(4 47 46 / 0.25);
+  --chart-grid: #c8e6df;
+  --chart-text: #5f7a76;
+}
+
+.dark[data-color-theme="teal"] {
+  --bg: #0c1f1d;
+  --surface: #122a27;
+  --surface-muted: #1a3a36;
+  --text: #f0fdfa;
+  --muted: #b8d8d2;
+  --border: #24504a;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-strong: #5eead4;
+  --accent-soft: #042f2e;
+  --on-accent: #04201c;
+  --on-accent-hover: #ffffff;
+  --secondary: #fb923c;
+  --secondary-strong: #fdba74;
+  --secondary-soft: #431407;
+  --on-secondary: #1c0a00;
+  --chart-grid: #24504a;
+  --chart-text: #9fc4bd;
+}
